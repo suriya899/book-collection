@@ -12,6 +12,11 @@ import routes from "./routes/routes.js";
 // bookRoutes เข้า app.js
 import bookRoutes from "./routes/bookRoutes.js";
 
+// swagger
+import swaggerUi from "swagger-ui-express";
+import swaggerSpec from "./config/swagger.js";
+
+
 dotenv.config();
 
 const app = express();
@@ -29,6 +34,10 @@ app.use("/api", routes);
 
 //ทุก routes ใน bookRoutes จะถูกครอบด้วย /api
 app.use("/api/books", bookRoutes);
+
+// swagger
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
