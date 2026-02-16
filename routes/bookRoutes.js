@@ -7,6 +7,8 @@ import {
   deleteBook
 } from "../controllers/bookController.js";
 
+import { validateCreateBook, validateUpdateBook} from "../validators/bookValidator.js"
+
 const router = express.Router();
 
 // swagger create
@@ -39,7 +41,7 @@ const router = express.Router();
 
 
 // เพิ่มหนังสือ (ต้อง login)
-router.post("/", protect, createBook);
+router.post("/", protect,validateCreateBook, createBook);
 
 //swegger get my-books
 
@@ -101,7 +103,7 @@ router.get("/my-books", protect, getMyBooks);
  *         description: Book not found
  */
 // แก้ไขหนังสือ (ต้องเป็นเจ้าของ)
-router.put("/:id", protect, updateBook);
+router.put("/:id", protect,validateUpdateBook, updateBook);
 
 // swagger delete
 

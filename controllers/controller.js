@@ -5,6 +5,7 @@ import { registerService, loginService} from "../services/service.js";
 // register controller
 
 export const register = async  (req, res) => {
+  
 try {
 
   // ดึงข้อมูลจาก req.body client 

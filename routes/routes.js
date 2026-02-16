@@ -4,6 +4,8 @@ import { register, login } from "../controllers/controller.js";
 
 import { logout } from "../controllers/controller.js";
 
+
+
 const router = express.Router();
 
 // swagger
